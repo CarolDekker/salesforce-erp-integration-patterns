@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BlockThresholdPercent__c</fullName>
+    <description>Credit usage, after the order, from which the order is BLOCKED.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>For example 100 means the order cannot exceed the limit.</inlineHelpText>
+    <label>Block Threshold %</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Number</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PageSize__c</fullName>
+    <description>Rows requested per ERP page by the paged import.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Keep it low enough for one page to fit in one Queueable.</inlineHelpText>
+    <label>Page Size</label>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>
