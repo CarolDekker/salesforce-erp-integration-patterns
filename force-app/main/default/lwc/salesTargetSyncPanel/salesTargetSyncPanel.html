@@ -1,0 +1,79 @@
+<template>
+    <lightning-card title="Sales Target Sync" icon-name="standard:goals">
+        <div class="slds-var-p-horizontal_medium">
+            <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-combobox
+                        label="ERP company"
+                        value={companyCode}
+                        options={companyOptions}
+                        onchange={handleCompanyChange}
+                        disabled={isRunning}
+                    ></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                    <lightning-input
+                        type="number"
+                        label="Year"
+                        value={year}
+                        min="2000"
+                        max="2100"
+                        onchange={handleYearChange}
+                        disabled={isRunning}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                    <lightning-combobox
+                        label="Month"
+                        value={month}
+                        options={monthOptions}
+                        onchange={handleMonthChange}
+                        disabled={isRunning}
+                    ></lightning-combobox>
+                </div>
+            </div>
+
+            <div class="slds-var-m-top_medium">
+                <lightning-button
+                    variant="brand"
+                    label="Start sync"
+                    icon-name="utility:sync"
+                    onclick={handleStart}
+                    disabled={disableStart}
+                ></lightning-button>
+            </div>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-var-m-top_medium slds-text-color_error" role="alert">{errorMessage}</div>
+            </template>
+
+            <template lwc:if={hasRun}>
+                <div class="slds-var-m-top_medium slds-box slds-box_x-small">
+                    <div class="slds-grid slds-grid_align-spread slds-var-m-bottom_x-small">
+                        <span class="slds-text-title_bold">{run.Name} · {run.CompanyCode__c} · {run.Period__c}</span>
+                        <span class={statusClass}>{run.Status__c}</span>
+                    </div>
+                    <template lwc:if={hasTotalPages}>
+                        <lightning-progress-bar value={progressPercent} size="medium"></lightning-progress-bar>
+                    </template>
+                    <template lwc:elseif={isRunning}>
+                        <lightning-spinner alternative-text="Waiting for the first page" size="small" class="slds-is-relative"></lightning-spinner>
+                    </template>
+                    <dl class="slds-list_horizontal slds-wrap slds-var-m-top_small">
+                        <dt class="slds-item_label slds-text-color_weak">Pages</dt>
+                        <dd class="slds-item_detail">{run.PagesProcessed__c} / {run.TotalPages__c}</dd>
+                        <dt class="slds-item_label slds-text-color_weak">Received</dt>
+                        <dd class="slds-item_detail">{run.RecordsReceived__c}</dd>
+                        <dt class="slds-item_label slds-text-color_weak">Upserted</dt>
+                        <dd class="slds-item_detail">{run.RecordsUpserted__c}</dd>
+                        <dt class="slds-item_label slds-text-color_weak">Failed</dt>
+                        <dd class="slds-item_detail">{run.RecordsFailed__c}</dd>
+                    </dl>
+                    <template lwc:if={isFailed}>
+                        <p class="slds-var-m-top_small slds-text-color_error">{run.ErrorMessage__c}</p>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

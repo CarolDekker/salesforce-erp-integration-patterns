@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Company 02</label>
+    <protected>false</protected>
+    <values>
+        <field>CompanyCode__c</field>
+        <value xsi:type="xsd:string">02</value>
+    </values>
+    <values>
+        <field>WarningThresholdPercent__c</field>
+        <value xsi:type="xsd:double">70</value>
+    </values>
+    <values>
+        <field>BlockThresholdPercent__c</field>
+        <value xsi:type="xsd:double">95</value>
+    </values>
+    <values>
+        <field>MinimumOrderAmount__c</field>
+        <value xsi:type="xsd:double">500</value>
+    </values>
+    <values>
+        <field>MaxOverdueDays__c</field>
+        <value xsi:type="xsd:double">15</value>
+    </values>
+</CustomMetadata>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FinishedAt__c</fullName>
+    <description>When the run completed or failed.</description>
+    <inlineHelpText>Blank while running.</inlineHelpText>
+    <label>Finished At</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

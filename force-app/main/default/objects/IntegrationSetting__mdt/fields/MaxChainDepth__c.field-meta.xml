@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MaxChainDepth__c</fullName>
+    <description>Safety limit on how many times a paged Queueable may re-enqueue itself.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Stops runaway chains if the ERP keeps saying there are more pages.</inlineHelpText>
+    <label>Max Chain Depth</label>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

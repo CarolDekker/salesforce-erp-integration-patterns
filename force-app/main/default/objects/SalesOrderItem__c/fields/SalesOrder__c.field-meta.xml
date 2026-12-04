@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SalesOrder__c</fullName>
+    <description>Order this line belongs to.</description>
+    <inlineHelpText>Lines are deleted together with their order.</inlineHelpText>
+    <label>Sales Order</label>
+    <referenceTo>SalesOrder__c</referenceTo>
+    <relationshipLabel>Items</relationshipLabel>
+    <relationshipName>Items</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+</CustomField>

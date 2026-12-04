@@ -1,0 +1,80 @@
+<template>
+    <lightning-card title="ERP Order Status" icon-name="standard:orders">
+        <div slot="actions" class="slds-text-body_small slds-text-color_weak">
+            <lightning-icon icon-name={liveIcon} size="xx-small" class="slds-var-m-right_xx-small"></lightning-icon>
+            {liveLabel}
+        </div>
+
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={order.data}>
+                <dl class="slds-list_horizontal slds-wrap">
+                    <dt class="slds-item_label slds-text-color_weak">Status</dt>
+                    <dd class="slds-item_detail">{status}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">ERP order</dt>
+                    <dd class="slds-item_detail">{erpOrderNumber}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">ERP total</dt>
+                    <dd class="slds-item_detail">
+                        <lightning-formatted-number value={erpTotal} format-style="currency"></lightning-formatted-number>
+                    </dd>
+                    <dt class="slds-item_label slds-text-color_weak">Credit</dt>
+                    <dd class="slds-item_detail">{creditDecision}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">ERP message</dt>
+                    <dd class="slds-item_detail">{erpMessage}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">Last synced</dt>
+                    <dd class="slds-item_detail">
+                        <lightning-formatted-date-time value={lastSyncedAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                    </dd>
+                </dl>
+            </template>
+
+            <template lwc:if={lastEvent}>
+                <div class="slds-var-m-top_small slds-text-body_small slds-text-color_weak">
+                    Last live update at {lastEvent.receivedAt}: {lastEvent.status}
+                </div>
+            </template>
+
+            <!-- Separate inline buttons: in a narrow sidebar a whole button moves to the next line
+                 instead of squeezing its label, which is what a button group or a flex row does. -->
+            <div class="slds-var-m-top_medium">
+                <lightning-button class="slds-var-m-right_x-small slds-var-m-bottom_x-small" label="Simulate" icon-name="utility:preview" onclick={handleSimulate} disabled={cannotSubmit}></lightning-button>
+                <lightning-button class="slds-var-m-right_x-small slds-var-m-bottom_x-small" variant="brand" label="Submit to ERP" icon-name="utility:upload" onclick={handleSubmit} disabled={cannotSubmit}></lightning-button>
+                <lightning-button class="slds-var-m-bottom_x-small" label="Check ERP status" icon-name="utility:refresh" onclick={handleRefresh} disabled={cannotRefresh}></lightning-button>
+            </div>
+
+            <template lwc:if={isBusy}>
+                <lightning-spinner alternative-text="Talking to the ERP" size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={simulation}>
+                <div class="slds-var-m-top_medium slds-box slds-box_x-small">
+                    <template lwc:if={simulation.success}>
+                        <div class="slds-grid slds-grid_align-spread">
+                            <span class="slds-text-title_bold">Simulation</span>
+                            <span class={creditClass}>{simulation.credit.decision}</span>
+                        </div>
+                        <dl class="slds-list_horizontal slds-wrap slds-var-m-top_x-small">
+                            <dt class="slds-item_label slds-text-color_weak">Items</dt>
+                            <dd class="slds-item_detail"><lightning-formatted-number value={simulation.itemsTotal} format-style="currency"></lightning-formatted-number></dd>
+                            <dt class="slds-item_label slds-text-color_weak">Taxes</dt>
+                            <dd class="slds-item_detail"><lightning-formatted-number value={simulation.taxTotal} format-style="currency"></lightning-formatted-number></dd>
+                            <dt class="slds-item_label slds-text-color_weak">Freight</dt>
+                            <dd class="slds-item_detail"><lightning-formatted-number value={simulation.freightAmount} format-style="currency"></lightning-formatted-number></dd>
+                            <dt class="slds-item_label slds-text-color_weak">Total</dt>
+                            <dd class="slds-item_detail"><lightning-formatted-number value={simulation.grandTotal} format-style="currency"></lightning-formatted-number></dd>
+                            <dt class="slds-item_label slds-text-color_weak">Credit used after order</dt>
+                            <dd class="slds-item_detail">{simulation.credit.usagePercentAfterOrder}%</dd>
+                        </dl>
+                        <ul class="slds-list_dotted slds-var-m-top_x-small">
+                            <template for:each={simulation.credit.reasons} for:item="reason">
+                                <li key={reason}>{reason}</li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p class="slds-text-color_error">{simulation.message}</p>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
