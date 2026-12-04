@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LastSyncedAt__c</fullName>
+    <description>When the order was last read from or written to the ERP.</description>
+    <inlineHelpText>If this is old, use Check ERP status on the record page.</inlineHelpText>
+    <label>Last Synced At</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

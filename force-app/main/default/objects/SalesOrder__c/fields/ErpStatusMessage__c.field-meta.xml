@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ErpStatusMessage__c</fullName>
+    <description>Last message returned by the ERP for this order.</description>
+    <inlineHelpText>Explains rejections or holds reported by the ERP.</inlineHelpText>
+    <label>ERP Status Message</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>

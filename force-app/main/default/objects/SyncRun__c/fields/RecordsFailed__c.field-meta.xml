@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RecordsFailed__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Rows rejected by Salesforce validation so far.</description>
+    <inlineHelpText>Check Integration Logs with the same correlation id for details.</inlineHelpText>
+    <label>Records Failed</label>
+    <precision>9</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+</CustomField>
