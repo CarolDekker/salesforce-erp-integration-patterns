@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DurationMs__c</fullName>
+    <description>Round-trip time of the callout in milliseconds.</description>
+    <inlineHelpText>Useful to spot slow ERP endpoints before they hit the callout timeout.</inlineHelpText>
+    <label>Duration (ms)</label>
+    <precision>9</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+</CustomField>

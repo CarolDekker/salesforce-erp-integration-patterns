@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CorrelationId__c</fullName>
+    <description>Identifier shared by all entries of one transaction and sent to the ERP as a header.</description>
+    <inlineHelpText>Search by this value to see every log line of the same transaction, and quote it when talking to the ERP team.</inlineHelpText>
+    <label>Correlation Id</label>
+    <length>36</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>

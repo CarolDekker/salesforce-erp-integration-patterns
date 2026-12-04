@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Endpoint__c</fullName>
+    <description>Named Credential path that was called (never a full URL with secrets).</description>
+    <inlineHelpText>Starts with callout: followed by the Named Credential and the resource path.</inlineHelpText>
+    <label>Endpoint</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>

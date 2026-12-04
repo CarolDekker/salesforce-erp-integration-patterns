@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HttpMethod__c</fullName>
+    <description>HTTP verb of the callout, blank for non-callout entries.</description>
+    <inlineHelpText>GET, POST, PUT, PATCH or DELETE.</inlineHelpText>
+    <label>HTTP Method</label>
+    <length>10</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>

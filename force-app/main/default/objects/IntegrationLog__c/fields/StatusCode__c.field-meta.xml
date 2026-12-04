@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>StatusCode__c</fullName>
+    <description>HTTP status code returned by the ERP.</description>
+    <inlineHelpText>2xx is success. A 2xx entry at ERROR level means the ERP reported a business error in the body.</inlineHelpText>
+    <label>Status Code</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+</CustomField>

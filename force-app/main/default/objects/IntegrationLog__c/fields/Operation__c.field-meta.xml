@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Operation__c</fullName>
+    <description>Business operation being performed, for example SubmitOrder.</description>
+    <inlineHelpText>Use it to group entries that belong to the same business flow.</inlineHelpText>
+    <label>Operation</label>
+    <length>80</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>
